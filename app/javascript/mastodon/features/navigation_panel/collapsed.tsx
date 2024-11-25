@@ -41,6 +41,7 @@ import { useAppDispatch } from '@/mastodon/store';
 import { getNavigationSkipLinkId } from '../ui/components/skip_links';
 
 import { handleSearchLinkClick } from '.';
+import { C3Links } from './c3_links';
 import classes from './collapsed.module.scss';
 import {
   useCustomFeeds,
@@ -295,6 +296,8 @@ export const CollapsedNavigationPanel: React.FC<{
             </MenuSection>
           </li>
         )}
+
+        {signedIn && <C3Links collapsed />}
 
         {isManager && (
           <li>

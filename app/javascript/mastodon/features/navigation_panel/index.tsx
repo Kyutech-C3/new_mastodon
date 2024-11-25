@@ -24,6 +24,7 @@ import {
 } from '@/mastodon/permissions';
 import { invokeVirtualIosKeyboard } from '@/mastodon/utils/invoke_virtual_ios_keyboard';
 
+import { C3Links } from './c3_links';
 import { CollapsedNavigationPanel } from './collapsed';
 import { FooterLinks } from './footer_links';
 import { NavigationHeader } from './header';
@@ -219,6 +220,8 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 )}
               </ListSection>
             )}
+
+            <C3Links />
 
             {isManager && (
               <NavigationLink
