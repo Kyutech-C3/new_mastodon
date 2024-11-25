@@ -9,3 +9,6 @@ default:
 suumo:
   path: styles/suumo.scss
   color_scheme: dark
+gruvbox:
+  path: styles/gruvbox.scss
+  color_scheme: dark
