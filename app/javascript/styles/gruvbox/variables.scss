@@ -1,0 +1,15 @@
+@use '../mastodon/tokens/theme/utils';
+
+html[data-theme='gruvbox'] {
+  --base-color-bg: #282828;
+  --base-color-bg-desktop: #1d2021;
+  --base-color-fg: #ebdbb2;
+  --base-color-fg-on-accent: #282828;
+  --base-color-fg-accent: #8ec07c;
+  --base-color-bg-accent: #8ec07c;
+
+  @include utils.high-contrast {
+    --base-color-fg-accent: #b4d5a7;
+    --base-color-bg-accent: #b4d5a7;
+  }
+}
