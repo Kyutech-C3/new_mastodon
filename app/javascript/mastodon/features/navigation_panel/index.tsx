@@ -1,6 +1,8 @@
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import {
+  ArchiveIcon,
+  DesktopIcon,
   RssSimpleIcon,
   BookmarkSimpleIcon,
   PlusIcon,
@@ -16,7 +18,12 @@ import { Callout } from '@/mastodon/components/callout/redesign';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
 import { useIdentity } from '@/mastodon/identity_context';
-import { disabledAccountId, trendsEnabled } from '@/mastodon/initial_state';
+import {
+  c3OfficialSiteUrl,
+  c3ToyboxUrl,
+  disabledAccountId,
+  trendsEnabled,
+} from '@/mastodon/initial_state';
 import { transientSingleColumn } from '@/mastodon/is_mobile';
 import {
   canManageReports,
@@ -218,6 +225,37 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                   </NavigationLink>
                 )}
               </ListSection>
+            )}
+
+            {c3OfficialSiteUrl && (
+              <NavigationLink
+                as='a'
+                href={c3OfficialSiteUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                icon={DesktopIcon}
+                withDivider
+              >
+                <FormattedMessage
+                  id='external_url.official_site'
+                  defaultMessage='C3 Official Site'
+                />
+              </NavigationLink>
+            )}
+            {c3ToyboxUrl && (
+              <NavigationLink
+                as='a'
+                href={c3ToyboxUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                icon={ArchiveIcon}
+                withDivider={!c3OfficialSiteUrl}
+              >
+                <FormattedMessage
+                  id='external_url.toybox'
+                  defaultMessage='ToyBox'
+                />
+              </NavigationLink>
             )}
 
             {isAdmin && (

@@ -776,6 +776,8 @@
   "explore.trending_links": "News",
   "explore.trending_statuses": "Posts",
   "explore.trending_tags": "Hashtags",
+  "external_url.official_site": "C3 Official Site",
+  "external_url.toybox": "ToyBox",
   "featured_tags.more_items": "+{count}",
   "featured_tags.suggestions": "Lately you’ve posted about {items}. Add these as featured hashtags?",
   "featured_tags.suggestions.add": "Add",
