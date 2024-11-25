@@ -1,5 +1,7 @@
 !!!
-%html{ lang: I18n.locale, 'data-contrast': 'auto', 'data-color-scheme': 'auto' }
+- theme = Setting.default_settings['theme']
+- scheme = Themes.instance.forced_color_scheme(theme) || 'auto'
+%html{ lang: I18n.locale, 'data-contrast': 'auto', 'data-color-scheme': scheme, 'data-theme': theme }
   %head
     %meta{ 'content' => 'text/html; charset=UTF-8', 'http-equiv' => 'Content-Type' }/
     %meta{ charset: 'utf-8' }/
@@ -9,7 +11,7 @@
     = vite_react_refresh_tag
     = vite_polyfills_tag
     = vite_typescript_tag 'theme-selection.ts', crossorigin: 'anonymous', blocking: 'render'
-    = theme_style_tags Setting.default_settings['theme']
+    = theme_style_tags theme
     = vite_typescript_tag 'error.ts', crossorigin: 'anonymous'
   %body.error
     %main.dialog

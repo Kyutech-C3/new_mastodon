@@ -534,6 +534,7 @@
   "compose.privacy.followers": "Followers (+ mentions)",
   "compose.privacy.unlisted": "Public, hidden from search",
   "compose.publish": "Publish",
+  "compose.publish.suumo": "スーモ！",
   "compose.published.body": "Post published.",
   "compose.published.open": "Open",
   "compose.quote.audio": "Audio file {duration}",

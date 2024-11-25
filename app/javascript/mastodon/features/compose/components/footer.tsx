@@ -52,7 +52,11 @@ export const ComposeFooter: React.FC<{ onEmojiPick: OnEmojiPick }> = ({
   let publishText = (
     <FormattedMessage id='compose.publish' defaultMessage='Publish' />
   );
-  if (isEditing) {
+  if (document.documentElement.dataset.theme === 'suumo') {
+    publishText = (
+      <FormattedMessage id='compose.publish.suumo' defaultMessage='スーモ！' />
+    );
+  } else if (isEditing) {
     publishText = <FormattedMessage id='compose.save' defaultMessage='Save' />;
   } else if (type === 'message' || type === 'replyPrivate') {
     publishText = (

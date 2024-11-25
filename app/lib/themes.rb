@@ -16,6 +16,11 @@ class Themes
     @conf.keys
   end
 
+  def forced_color_scheme(theme)
+    definition = @conf[theme]
+    definition['color_scheme'] if definition.is_a?(Hash)
+  end
+
   def available_theme_colors(theme)
     return [] unless @conf[theme].is_a?(Hash) && @conf[theme]['colors'].present?
 
