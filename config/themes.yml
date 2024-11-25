@@ -6,3 +6,6 @@ default:
     - pink
     - orange
     - cyan
+suumo:
+  path: styles/suumo.scss
+  color_scheme: dark

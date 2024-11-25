@@ -1,0 +1,15 @@
+@use '../mastodon/tokens/theme/utils';
+
+html[data-theme='suumo'] {
+  --base-color-bg: #18290a;
+  --base-color-bg-desktop: #0c1505;
+  --base-color-fg: #d9e1e8;
+  --base-color-fg-on-accent: #0c1505;
+  --base-color-fg-accent: #90cd50;
+  --base-color-bg-accent: #6eb92b;
+
+  @include utils.high-contrast {
+    --base-color-fg-accent: #c6ed94;
+    --base-color-bg-accent: #c6ed94;
+  }
+}

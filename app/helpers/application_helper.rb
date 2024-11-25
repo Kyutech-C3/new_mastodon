@@ -174,16 +174,18 @@ module ApplicationHelper
 
   def html_attributes(theme: nil)
     theme ||= current_theme
+    scheme = page_color_scheme(theme)
 
     base = {
       lang: I18n.locale,
       class: html_classes,
       'data-contrast': contrast.parameterize,
-      'data-color-scheme': page_color_scheme.parameterize,
+      'data-color-scheme': scheme.parameterize,
+      'data-theme': theme,
       'data-theme-color': page_theme_color(theme)&.parameterize,
     }.compact
 
-    base[:'data-system-theme'] = 'true' if page_color_scheme == 'auto'
+    base[:'data-system-theme'] = 'true' if scheme == 'auto'
 
     base
   end

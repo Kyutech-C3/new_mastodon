@@ -83,8 +83,8 @@ module ThemeHelper
     available_colors.first
   end
 
-  def page_color_scheme
-    content_for(:force_color_scheme).presence || color_scheme
+  def page_color_scheme(theme = current_theme)
+    Themes.instance.forced_color_scheme(theme) || content_for(:force_color_scheme).presence || color_scheme
   end
 
   def page_theme_color(theme)
