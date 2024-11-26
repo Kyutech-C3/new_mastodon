@@ -47,6 +47,8 @@ module Admin::ActionLogsHelper
       link_to truncate(log.human_identifier), edit_admin_announcement_path(log.target_id)
     when 'IpBlock', 'EmailDomainBlock', 'CustomEmoji'
       log.human_identifier
+    when 'RequestCustomEmoji'
+      log.human_identifier.presence || log.target&.shortcode || "##{log.target_id}"
     when 'CanonicalEmailBlock'
       content_tag(:samp, (log.human_identifier.presence || '')[0...7], title: log.human_identifier)
     when 'Appeal'

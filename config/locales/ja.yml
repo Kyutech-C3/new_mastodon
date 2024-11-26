@@ -186,6 +186,7 @@ ja:
     action_logs:
       action_types:
         approve_appeal: 異議申立を承認
+        approve_request_custom_emoji: カスタム絵文字の申請を承認
         approve_user: ユーザーの承認
         assigned_to_self_report: 通報の担当者に設定
         change_email_user: ユーザーのメールアドレスの変更
@@ -200,6 +201,7 @@ ja:
         create_email_domain_block: メールドメインブロックを作成
         create_ip_block: IPルールを作成
         create_relay: リレーの追加
+        create_request_custom_emoji: カスタム絵文字を申請
         create_unavailable_domain: 配送できないドメインを作成
         create_user_role: ロールを作成
         create_username_block: ユーザー名ルールを作成
@@ -213,6 +215,7 @@ ja:
         destroy_instance: ドメインをブロックする
         destroy_ip_block: IPルールを削除
         destroy_relay: リレーの削除
+        destroy_request_custom_emoji: カスタム絵文字の申請を削除
         destroy_status: 投稿を削除
         destroy_unavailable_domain: 配送できないドメインを削除
         destroy_user_role: ロールを削除
@@ -228,6 +231,7 @@ ja:
         promote_user: ユーザーを昇格
         publish_terms_of_service: サービス利用規約を公開
         reject_appeal: 異議申立を却下
+        reject_request_custom_emoji: カスタム絵文字の申請を不承認
         reject_user: ユーザーを拒否
         remove_avatar_user: アイコンを削除
         reopen_report: 未解決に戻す
@@ -252,6 +256,7 @@ ja:
         update_username_block: ユーザー名ルールを更新
       actions:
         approve_appeal_html: "%{name}さんが%{target}さんからの異議申立を承認しました"
+        approve_request_custom_emoji_html: "%{name}さんがカスタム絵文字 %{target} の申請を承認しました"
         approve_user_html: "%{name}さんが%{target}さんからの登録を承認しました"
         assigned_to_self_report_html: "%{name}さんが通報 %{target}を自身の担当に割り当てました"
         change_email_user_html: "%{name} さんが %{target} さんのメールアドレスを変更しました"
@@ -266,6 +271,7 @@ ja:
         create_email_domain_block_html: "%{name} さんがメールドメイン %{target} をブロックしました"
         create_ip_block_html: "%{name}さんがIP %{target}のルールを作成しました"
         create_relay_html: "%{name} さんがリレー %{target} を追加しました"
+        create_request_custom_emoji_html: "%{name}さんがカスタム絵文字 %{target} を申請しました"
         create_unavailable_domain_html: "%{name}がドメイン %{target}への配送を停止しました"
         create_user_role_html: "%{name}さんがロール『%{target}』を作成しました"
         demote_user_html: "%{name}さんが%{target}さんを降格しました"
@@ -279,6 +285,7 @@ ja:
         destroy_instance_html: "%{name}さんがドメイン %{target}をブロックしました"
         destroy_ip_block_html: "%{name}さんが IP %{target}のルールを削除しました"
         destroy_relay_html: "%{name} さんがリレー %{target} を削除しました"
+        destroy_request_custom_emoji_html: "%{name}さんがカスタム絵文字 %{target} の申請を削除しました"
         destroy_status_html: "%{name}さんが%{target}さんの投稿を削除しました"
         destroy_unavailable_domain_html: "%{name}がドメイン %{target}への配送を再開しました"
         destroy_user_role_html: "%{name}さんがロール『%{target}』を削除しました"
@@ -293,6 +300,7 @@ ja:
         promote_user_html: "%{name}さんが%{target}さんを昇格しました"
         publish_terms_of_service_html: "%{name} がサービス利用規約の更新を公開しました"
         reject_appeal_html: "%{name}さんが%{target}からの異議申立を却下しました"
+        reject_request_custom_emoji_html: "%{name}さんがカスタム絵文字 %{target} の申請を不承認にしました"
         reject_user_html: "%{name}さんが%{target}さんからの登録を拒否しました"
         remove_avatar_user_html: "%{name}さんが%{target}さんのアイコンを削除しました"
         reopen_report_html: "%{name}さんが通報 %{target}を未解決に戻しました"
@@ -1802,6 +1810,24 @@ ja:
     preferences: ユーザー設定
     profile: プロフィール
     relationships: フォロー・フォロワー
+    request_custom_emojis:
+      action:
+        approve: 承認
+        delete: 申請の削除
+        reject: 不承認
+      created_msg: 絵文字の申請に成功しました！
+      errors:
+        already_exists: はすでにカスタム絵文字として存在します
+        approval_failed: ':%{shortcode}: を承認できませんでした。'
+        deletion_failed: ':%{shortcode}: の申請を削除できませんでした。'
+        no_request_selected: 何も選択されていないため、変更されていません
+        rejection_failed: ':%{shortcode}: の申請を不承認にできませんでした。'
+      state:
+        approved: 承認済
+        pending: 申請中
+        rejected: 不承認
+      title: カスタム絵文字の申請
+      upload: 申請
     severed_relationships: 途切れたフォロー関係
     statuses_cleanup: 投稿の自動削除
     strikes: モデレーションストライク

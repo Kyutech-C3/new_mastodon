@@ -1,0 +1,25 @@
+.batch-table__row
+  %label.batch-table__row__select.batch-table__row__select--aligned.batch-checkbox
+    - if can_manage_requests || request_custom_emoji.account_id == current_account.id
+      = f.check_box :request_custom_emoji_ids, { multiple: true, include_hidden: false, aria: { label: request_custom_emoji.shortcode } }, request_custom_emoji.id
+  .batch-table__row__content.batch-table__row__content--with-image
+    .batch-table__row__content__image
+      = custom_emoji_tag(request_custom_emoji)
+
+    .batch-table__row__content__text
+      %samp :#{request_custom_emoji.shortcode}:
+
+    .batch-table__row__content__image
+      - if prefers_autoplay?
+        = image_tag request_custom_emoji.account.avatar_original_url,
+                    alt: request_custom_emoji.account.username,
+                    class: 'emojione'
+      - else
+        = image_tag request_custom_emoji.account.avatar_static_url,
+                    alt: request_custom_emoji.account.username,
+                    class: 'emojione custom-emoji',
+                    'data-original': request_custom_emoji.account.avatar_original_url,
+                    'data-static': request_custom_emoji.account.avatar_static_url
+
+    .batch-table__row__content__extra
+      = t("settings.request_custom_emojis.state.#{request_custom_emoji.state}")

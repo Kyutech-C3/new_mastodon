@@ -18,7 +18,9 @@ class Admin::ActionLogFilter
 
   ACTION_TYPE_MAP = {
     approve_appeal: { target_type: 'Appeal', action: 'approve' }.freeze,
+    approve_request_custom_emoji: { target_type: 'RequestCustomEmoji', action: 'approve' }.freeze,
     reject_appeal: { target_type: 'Appeal', action: 'reject' }.freeze,
+    reject_request_custom_emoji: { target_type: 'RequestCustomEmoji', action: 'reject' }.freeze,
     assigned_to_self_report: { target_type: 'Report', action: 'assigned_to_self' }.freeze,
     change_email_user: { target_type: 'User', action: 'change_email' }.freeze,
     change_role_user: { target_type: 'User', action: 'change_role' }.freeze,
@@ -28,6 +30,7 @@ class Admin::ActionLogFilter
     create_account_warning: { target_type: 'AccountWarning', action: 'create' }.freeze,
     create_announcement: { target_type: 'Announcement', action: 'create' }.freeze,
     create_custom_emoji: { target_type: 'CustomEmoji', action: 'create' }.freeze,
+    create_request_custom_emoji: { target_type: 'RequestCustomEmoji', action: 'create' }.freeze,
     create_domain_allow: { target_type: 'DomainAllow', action: 'create' }.freeze,
     create_domain_block: { target_type: 'DomainBlock', action: 'create' }.freeze,
     create_email_domain_block: { target_type: 'EmailDomainBlock', action: 'create' }.freeze,
@@ -41,6 +44,7 @@ class Admin::ActionLogFilter
     destroy_announcement: { target_type: 'Announcement', action: 'destroy' }.freeze,
     destroy_collection: { target_type: 'Collection', action: 'destroy' }.freeze,
     destroy_custom_emoji: { target_type: 'CustomEmoji', action: 'destroy' }.freeze,
+    destroy_request_custom_emoji: { target_type: 'RequestCustomEmoji', action: 'destroy' }.freeze,
     destroy_domain_allow: { target_type: 'DomainAllow', action: 'destroy' }.freeze,
     destroy_domain_block: { target_type: 'DomainBlock', action: 'destroy' }.freeze,
     destroy_ip_block: { target_type: 'IpBlock', action: 'destroy' }.freeze,
