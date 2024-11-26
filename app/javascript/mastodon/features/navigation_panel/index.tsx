@@ -14,6 +14,7 @@ import {
   UserPlusIcon,
 } from '@phosphor-icons/react';
 
+import elephantUIPlane from '@/images/elephant_ui_plane.svg';
 import { Callout } from '@/mastodon/components/callout/redesign';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
@@ -22,6 +23,7 @@ import {
   c3OfficialSiteUrl,
   c3ToyboxUrl,
   disabledAccountId,
+  mascot,
   trendsEnabled,
 } from '@/mastodon/initial_state';
 import { transientSingleColumn } from '@/mastodon/is_mobile';
@@ -286,10 +288,6 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
               </NavigationLink>
             )}
           </ul>
-
-          <footer className={classes.footer}>
-            <FooterLinks multiColumn={multiColumn} />
-          </footer>
         </>
       )}
       {!signedIn && (
@@ -321,11 +319,19 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
           <div className={classes.loggedOutContent}>
             {disabledAccountId ? <DisabledAccountBanner /> : <LoggedOutInfo />}
           </div>
-          <footer className={classes.footer}>
-            <FooterLinks multiColumn={multiColumn} />
-          </footer>
         </>
       )}
+      <footer className={classes.footer}>
+        {!multiColumn && mode === 'static' && (
+          <img
+            alt=''
+            className={classes.mascot}
+            draggable={false}
+            src={mascot ?? elephantUIPlane}
+          />
+        )}
+        <FooterLinks multiColumn={multiColumn} />
+      </footer>
       <div
         className={classes.bottomScrollFade}
         data-stuck={!isScrolledToBottom}

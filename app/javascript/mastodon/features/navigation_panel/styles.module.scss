@@ -45,6 +45,23 @@
   background-color: var(--navigation-background-color);
 }
 
+.mascot {
+  display: none;
+  inline-size: 85%;
+  max-block-size: 8rem;
+  object-fit: contain;
+  margin-block-end: var(--space-6);
+  margin-inline: auto;
+
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  @media (height >= 640px) {
+    display: block;
+  }
+}
+
 .bottomScrollFade {
   position: sticky;
   bottom: 0;
