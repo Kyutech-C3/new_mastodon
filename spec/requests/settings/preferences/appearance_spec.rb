@@ -8,7 +8,7 @@ RSpec.describe 'Settings Preferences Appearance' do
 
     before { sign_in user }
 
-    %w(suumo gruvbox).product(%w(light dark auto)).each do |theme, scheme|
+    %w(suumo gruvbox c3).product(%w(light dark auto)).each do |theme, scheme|
       it "renders #{theme} in dark mode when the saved mode is #{scheme}" do
         user.settings.update('theme' => theme, 'web.color_scheme' => scheme)
 
