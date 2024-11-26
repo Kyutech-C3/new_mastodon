@@ -247,6 +247,17 @@ textarea.textarea {
   margin-top: var(--space-4);
 }
 
+.literacyCaution {
+  @include mixins.type-body-compact;
+
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-2);
+  background: var(--color-bg-highlight-solid);
+  color: var(--color-text-primary);
+  white-space: pre-line;
+}
+
 .footer {
   display: flex;
   align-items: center;

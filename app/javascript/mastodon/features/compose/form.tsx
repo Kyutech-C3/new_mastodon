@@ -1,6 +1,8 @@
 import type React from 'react';
 import { useCallback, useEffect, useId } from 'react';
 
+import { FormattedMessage } from 'react-intl';
+
 import classNames from 'classnames';
 
 import { insertEmojiCompose } from '@/mastodon/actions/compose';
@@ -93,6 +95,15 @@ export const ComposeForm: React.FC<
       <ComposeHints id={hintsId} />
 
       <ComposeFooter onEmojiPick={onEmojiPick} />
+
+      <p className={classes.literacyCaution}>
+        <FormattedMessage
+          id='custom.caution_message'
+          defaultMessage={
+            'All content posted to this Mastodon instance as public or unlisted can be viewed by anyone on the internet.\nPlease exercise caution regarding online etiquette, including the handling of personal information and copyright, when posting.'
+          }
+        />
+      </p>
     </form>
   );
 };
