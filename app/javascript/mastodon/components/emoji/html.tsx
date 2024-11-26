@@ -16,6 +16,7 @@ export interface EmojiHTMLProps<
 > {
   htmlString: string;
   extraEmojis?: CustomEmojiMapArg;
+  emojiOnlyClassName?: string;
   className?: string;
   onElement?: OnElementHandler<Arg>;
   onAttribute?: OnAttributeHandler<Arg>;
@@ -27,6 +28,7 @@ export const EmojiHTML = <
   Arg extends Record<string, unknown> = Record<string, unknown>,
 >({
   extraEmojis,
+  emojiOnlyClassName,
   htmlString,
   onElement,
   onAttribute,
@@ -37,12 +39,12 @@ export const EmojiHTML = <
   const contents = useMemo(
     () =>
       htmlStringToComponents(htmlString, {
-        onText: textToEmojis,
+        onText: (text) => textToEmojis(text, emojiOnlyClassName),
         onElement,
         onAttribute,
         extraArgs,
       }),
-    [extraArgs, htmlString, onAttribute, onElement],
+    [emojiOnlyClassName, extraArgs, htmlString, onAttribute, onElement],
   );
 
   return (

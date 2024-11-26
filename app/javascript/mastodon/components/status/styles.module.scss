@@ -17,8 +17,17 @@
 }
 
 .variantPage {
+  --large-custom-emoji-size: 50px;
+
   padding: var(--space-2) var(--space-4);
   cursor: auto;
+}
+
+img.largeEmojis:global(.emojione.custom-emoji) {
+  width: auto;
+  max-width: 100%;
+  height: var(--large-custom-emoji-size, 40px);
+  margin: 0 -0.1em 0.1ex;
 }
 
 .variantThread {

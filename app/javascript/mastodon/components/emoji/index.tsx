@@ -25,12 +25,14 @@ import { AnimateEmojiContext, CustomEmojiContext } from './context';
 
 interface EmojiProps {
   code: string;
+  customEmojiClassName?: string;
   showFallback?: boolean;
   showLoading?: boolean;
 }
 
 export const Emoji: FC<EmojiProps> = ({
   code,
+  customEmojiClassName,
   showFallback = true,
   showLoading = true,
 }) => {
@@ -85,7 +87,7 @@ export const Emoji: FC<EmojiProps> = ({
         src={animate && !error ? state.data.url : state.data.static_url}
         alt={shortcode}
         title={shortcode}
-        className='emojione custom-emoji'
+        className={classNames('emojione custom-emoji', customEmojiClassName)}
         loading='lazy'
         onError={handleError}
       />
@@ -112,11 +114,25 @@ export const Emoji: FC<EmojiProps> = ({
  * Takes a text string and converts it to an array of React nodes.
  * @param text The text to be tokenized and converted.
  */
-export function textToEmojis(text: string) {
-  return tokenizeText(text).map((token, index) => {
+export function textToEmojis(text: string, emojiOnlyClassName?: string) {
+  const tokens = tokenizeText(text);
+  // Evaluate each text node separately, including lines separated by <br>.
+  const customEmojiClassName =
+    emojiOnlyClassName &&
+    tokens.every((token) => typeof token !== 'string' || !token.trim())
+      ? emojiOnlyClassName
+      : undefined;
+
+  return tokens.map((token, index) => {
     if (typeof token === 'string') {
       return token;
     }
-    return <Emoji code={token.code} key={`emoji-${token.code}-${index}`} />;
+    return (
+      <Emoji
+        code={token.code}
+        customEmojiClassName={customEmojiClassName}
+        key={`emoji-${token.code}-${index}`}
+      />
+    );
   });
 }

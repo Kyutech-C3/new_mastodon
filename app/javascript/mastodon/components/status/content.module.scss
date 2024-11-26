@@ -19,8 +19,16 @@
     margin: -3px 0 0;
   }
 
+  :global(.emojione.custom-emoji) {
+    width: auto;
+    max-width: 100%;
+    height: var(--inline-custom-emoji-height, 20px);
+  }
+
   [data-variant='page'] & {
     @include mixins.type-body-lg;
+
+    --inline-custom-emoji-height: 24px;
 
     :global(.emojione) {
       margin: -1px 0 0;
