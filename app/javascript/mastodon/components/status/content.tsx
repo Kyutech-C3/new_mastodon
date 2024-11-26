@@ -17,6 +17,7 @@ import { EmojiHTML } from '../emoji/html';
 
 import classes from './content.module.scss';
 import { useHandlersForStatus } from './hooks';
+import statusClasses from './styles.module.scss';
 
 const MAX_LINES = 35;
 
@@ -84,6 +85,7 @@ export const StatusContent: React.FC<
             lang={language}
             htmlString={text}
             extraEmojis={status.emojis}
+            emojiOnlyClassName={statusClasses.largeEmojis}
             {...htmlHandlers}
           />
         )}

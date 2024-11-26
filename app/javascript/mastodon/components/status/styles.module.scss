@@ -2,6 +2,7 @@
 
 .root {
   --col-gap: var(--space-2);
+  --large-custom-emoji-size: 40px;
   --avatar-size: 40px;
   --first-col-width: calc(var(--avatar-size) + var(--col-gap));
 
@@ -17,8 +18,16 @@
 }
 
 .variantPage {
+  --large-custom-emoji-size: 50px;
+
   padding: var(--space-2) var(--space-4);
   cursor: auto;
+}
+
+.root .largeEmojis :global(.emojione.custom-emoji) {
+  inline-size: var(--large-custom-emoji-size);
+  block-size: var(--large-custom-emoji-size);
+  margin: 0 -0.1em 0.1ex;
 }
 
 .variantThread {
