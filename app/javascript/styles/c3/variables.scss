@@ -1,0 +1,18 @@
+@use '../mastodon/tokens/theme/utils';
+
+html[data-theme='c3'] {
+  --base-color-bg: #202020;
+  --base-color-bg-desktop: #151509;
+  --base-color-fg: #fff;
+  --base-color-fg-on-accent: #202020;
+  --base-color-fg-accent: #ff0;
+  --base-color-bg-accent: #ff0;
+  --color-text-secondary: #ff0;
+  --color-text-tertiary: #d1d18a;
+
+  @include utils.high-contrast {
+    --base-color-fg-accent: #ffff80;
+    --base-color-bg-accent: #ffff80;
+    --color-text-tertiary: #f5f5c1;
+  }
+}

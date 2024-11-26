@@ -12,3 +12,6 @@ suumo:
 gruvbox:
   path: styles/gruvbox.scss
   color_scheme: dark
+c3:
+  path: styles/c3.scss
+  color_scheme: dark

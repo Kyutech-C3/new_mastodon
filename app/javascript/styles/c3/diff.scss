@@ -1,0 +1,10 @@
+html[data-theme='c3'] {
+  .admin-wrapper .sidebar .simple-navigation-active-leaf a {
+    background-color: var(--color-bg-brand-base);
+    color: var(--color-text-on-brand-base);
+  }
+
+  .icon-with-badge__badge {
+    color: var(--color-text-on-brand-base);
+  }
+}
