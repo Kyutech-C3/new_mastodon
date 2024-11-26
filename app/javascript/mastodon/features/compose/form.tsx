@@ -18,6 +18,7 @@ import { ComposeFooter } from './components/footer';
 import { ComposeFormHeader } from './components/header';
 import { ComposeHints } from './components/hints';
 import { LanguageButton } from './components/language';
+import { LiteracyCaution } from './components/literacy_caution';
 import { ComposeReply } from './components/reply';
 import { selectComposePrivacy } from './components/selectors';
 import { ComposeSensitiveField } from './components/sensitive';
@@ -93,6 +94,8 @@ export const ComposeForm: React.FC<
       <ComposeHints id={hintsId} />
 
       <ComposeFooter onEmojiPick={onEmojiPick} />
+
+      <LiteracyCaution />
     </form>
   );
 };

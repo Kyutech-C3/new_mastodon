@@ -516,6 +516,7 @@
   "copy_icon_button.copied": "コピーしました",
   "copypaste.copied": "コピーしました",
   "copypaste.copy_to_clipboard": "クリップボードにコピー",
+  "custom.caution_message": "このMastodonに公開、未収載でトゥートされた内容はすべてインターネット上の誰でも閲覧することができます。\n個人情報、著作権等のネットリテラシーには十分注意してトゥートしましょう。",
   "custom_homepage.about": "Mastodonについて",
   "custom_homepage.about_this_server": "このサーバーについて",
   "custom_homepage.administered_by": "管理者",
